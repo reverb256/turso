@@ -2176,8 +2176,11 @@ fn emit_update_insns<'a>(
             // (potentially same) parent key, scan children and decrement.
             // Only needed when REPLACE conflict resolution fired — either via
             // rowid alias (PRIMARY KEY) or a UNIQUE index with ON CONFLICT REPLACE.
-            let has_replace_conflict = matches!(effective_rowid_alias_conflict, ResolveType::Replace)
-                || indexes_to_update.iter().any(|idx| idx.on_conflict == Some(ResolveType::Replace));
+            let has_replace_conflict =
+                matches!(effective_rowid_alias_conflict, ResolveType::Replace)
+                    || indexes_to_update
+                        .iter()
+                        .any(|idx| idx.on_conflict == Some(ResolveType::Replace));
             if connection.foreign_keys_enabled() && has_replace_conflict {
                 emit_fk_parent_new_key_reconcile(
                     program,

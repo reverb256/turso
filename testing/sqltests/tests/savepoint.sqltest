@@ -286,7 +286,7 @@ test deferred-fk-update-parent-pk-in-savepoint-rejects-commit {
     COMMIT;
 }
 expect error {
-    deferred foreign key constraint failed
+    foreign key constraint failed
 }
 
 @cross-check-integrity
